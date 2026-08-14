@@ -1,0 +1,9 @@
+{
+  "appId": "com.zdiscipline.app",
+  "appName": "Z",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

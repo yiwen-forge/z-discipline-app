@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5b21b6">
+  <meta name="application-name" content="Z">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Z">
+  <title>Z</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div class="mascot-wallpaper" aria-hidden="true">
+      <svg class="wall-mascot w1"><use href="mascots.svg#mascot-ghost-cat"></use></svg>
+      <svg class="wall-mascot w2"><use href="mascots.svg#mascot-hat-cat"></use></svg>
+      <svg class="wall-mascot w3"><use href="mascots.svg#mascot-leather-cat"></use></svg>
+      <svg class="wall-mascot w4"><use href="mascots.svg#mascot-seed"></use></svg>
+      <svg class="wall-mascot w5"><use href="mascots.svg#mascot-rocket-fish"></use></svg>
+      <svg class="wall-mascot w6"><use href="mascots.svg#mascot-clock-robot"></use></svg>
+      <svg class="wall-mascot w7"><use href="mascots.svg#mascot-sloth"></use></svg>
+      <svg class="wall-mascot w8"><use href="mascots.svg#mascot-owl"></use></svg>
+      <svg class="wall-mascot w9"><use href="mascots.svg#mascot-squirrel"></use></svg>
+    </div>
+    <header class="header">
+      <span class="header-mark" aria-hidden="true"></span>
+      <span>Z</span>
+      <div class="header-actions">
+        <button class="header-account" id="header-account-button" aria-label="登录或注册">👤</button>
+        <button class="help-btn" id="help-button" aria-label="使用说明">?</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page active" id="page-todo">
+        <div class="card mascot-head">
+          <svg class="mini-art fallback" aria-hidden="true"><use href="mascots.svg#mascot-hat-cat"></use></svg>
+          <img class="mascot-img" src="assets/mascot-hat-cat.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <div>
+            <span class="eyebrow">红帽清单小黑猫</span>
+            <h2>待办清单</h2>
+          </div>
+        </div>
+        
+        <div class="card quote-hero" id="quote-hero">
+          <div class="quote-bg" id="quote-bg" aria-hidden="true"></div>
+          <span class="eyebrow">每日能量句子</span>
+          <p id="daily-quote-text"></p>
+          <small id="daily-quote-source"></small>
+        </div>
+
+
+        <div class="card">
+          <div class="period-tabs">
+            <button class="period-tab active" data-period="day">日</button>
+            <button class="period-tab" data-period="week">周</button>
+            <button class="period-tab" data-period="month">月</button>
+            <button class="period-tab" data-period="year">年</button>
+          </div>
+          <div class="add-row">
+            <input id="todo-input" maxlength="60" placeholder="输入新任务">
+            <button class="btn" id="todo-add">添加</button>
+          </div>
+          <div class="todo-list" id="todo-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>做计划</h3>
+          </div>
+          <button class="btn wide" id="plan-open">打开计划页</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>立下 Flag 与人格弹幕</h3>
+          </div>
+          <div class="mine-actions">
+            <button class="btn" id="flag-open">立下 Flag</button>
+            <button class="btn gray" id="flag-heart">小红心</button>
+            <button class="btn gray" id="flag-rocket">火箭</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-tomato">
+        <div class="card mascot-head">
+          <svg class="mini-art fallback" aria-hidden="true"><use href="mascots.svg#mascot-clock-robot"></use></svg>
+          <img class="mascot-img" src="assets/mascot-clock-robot.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <div>
+            <span class="eyebrow">时钟太空机器人</span>
+            <h2>番茄专注</h2>
+          </div>
+        </div>
+        <div class="card">
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-modes">
+            <button class="mode active" id="mode-pomodoro">番茄 25 分</button>
+            <button class="mode" id="mode-rest">休息 5 分</button>
+          </div>
+          <div class="timer-actions">
+            <button class="btn" id="timer-start">开始专注</button>
+            <button class="btn gray" id="timer-pause">暂停</button>
+            <button class="btn gray" id="timer-reset">重置</button>
+          </div>
+          <p class="note" id="timer-note">完成番茄钟可获得 10 点星光能量</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>幽灵吞噬负面情绪</h3>
+            <span class="tag" id="devour-count">今日 0/3</span>
+          </div>
+          <button class="btn wide" id="devour-open">写下负面情绪并吞噬</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-checkin">
+        <div class="card mascot-head">
+          <svg class="mini-art fallback" aria-hidden="true"><use href="mascots.svg#mascot-seed"></use></svg>
+          <img class="mascot-img" src="assets/mascot-seed.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <div>
+            <span class="eyebrow">发芽羊毛毡种子团子</span>
+            <h2>习惯打卡</h2>
+          </div>
+        </div>
+        <div class="card">
+          <div class="checkin-stats">
+            <div>
+              <span>连续打卡</span>
+              <strong id="streak-num">0</strong>
+            </div>
+            <div>
+              <span>星光能量</span>
+              <strong id="energy-num">0</strong>
+            </div>
+          </div>
+          
+          <div class="jar-box" id="seed-jar">
+            <div class="jar-water" id="jar-water"></div>
+            <div class="jar-stars" id="jar-stars"></div>
+            <div class="jar-seed" id="jar-seed">🌰</div>
+            <div class="jar-flowers" id="jar-flowers"></div>
+          </div>
+          <div class="flower-select-row">
+            <label for="flower-type">选择你的花</label>
+            <select id="flower-type">
+              <option value="rose">🌹 玫瑰</option>
+              <option value="sunflower">🌻 向日葵</option>
+              <option value="tulip">🌷 郁金香</option>
+              <option value="lotus">🪷 莲花</option>
+              <option value="daisy">🌼 雏菊</option>
+            </select>
+          </div>
+          <div class="bottle-actions" id="bottle-actions" hidden>
+            <span>旧瓶子已满，换一个新瓶子吧</span>
+            <button class="btn" data-action="bottle-store">放入木箱</button>
+            <button class="btn gray" data-action="bottle-sell">卖掉换 500 积分</button>
+          </div>
+<div class="seed-reaction" id="seed-reaction"></div>
+          <div class="habit-project-list" id="habit-project-list"></div>
+          <div class="habit-setup">
+            <input id="habit-name" maxlength="40" placeholder="添加打卡项目（最多 5 个）">
+            <button class="btn gray" id="habit-save">添加项目</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="card mascot-head">
+          <svg class="mini-art fallback" aria-hidden="true"><use href="mascots.svg#mascot-squirrel"></use></svg>
+          <img class="mascot-img" src="assets/mascot-squirrel.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <div>
+            <span class="eyebrow">记账小松鼠</span>
+            <h2>记账存钱</h2>
+          </div>
+        </div>
+        <div class="card">
+          <div class="checkin-stats">
+            <div>
+              <span>本月结余</span>
+              <strong id="finance-balance">¥0.00</strong>
+            </div>
+            <div>
+              <span>坚果仓库</span>
+              <strong id="finance-jars">🕳️</strong>
+            </div>
+          </div>
+          <div class="add-row">
+            <select id="transaction-type">
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+            </select>
+            <input id="transaction-name" maxlength="30" placeholder="项目">
+            <input id="transaction-amount" type="number" min="0" step="0.01" placeholder="金额">
+            <button class="btn" id="transaction-add">记一笔</button>
+          </div>
+          <div class="todo-list" id="transaction-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-mine">
+        <div class="card mascot-head">
+          <svg class="mini-art fallback" aria-hidden="true"><use href="mascots.svg#mascot-ghost-cat"></use></svg>
+          <img class="mascot-img" src="assets/mascot-ghost-cat.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+          <div>
+            <span class="eyebrow">夜光蒙面幽灵小猫</span>
+            <h2>我的养成屋</h2>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ghost-cat state-lazy" id="ghostCat">
+            <svg aria-hidden="true"><use href="mascots.svg#mascot-ghost-cat"></use></svg>
+            <img class="mascot-img ghost-png" src="assets/mascot-ghost-cat.png" alt="" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()">
+            <span id="ghost-text">偷懒待机</span>
+          </div>
+          <div class="energy-line">
+            <span>星光能量</span>
+            <strong id="energy-num-mine">0</strong>
+          </div>
+          <div class="mine-actions">
+            <button class="btn" id="pet-shop-btn">装扮幽灵猫</button>
+            <button class="btn gray" id="blindbox-btn">开盲盒</button>
+            <button class="btn gray" id="poster-btn">生成海报</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>九大吉祥物</h3>
+            <span class="tag" id="mascot-count">0/9</span>
+          </div>
+          <div class="state-row">
+            <button class="state-btn active" data-mascot-state="low">低落</button>
+            <button class="state-btn" data-mascot-state="active">蓄力</button>
+            <button class="state-btn" data-mascot-state="done">高光</button>
+          </div>
+          <div class="mascot-gallery" id="mascot-gallery"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>社交玩法</h3>
+            <span class="tag" id="pk-result">等待挑战</span>
+          </div>
+          <div class="social-list">
+            <button class="social-item" id="social-team">
+              <span>🏠</span>
+              <strong>创建自律小队</strong>
+              <small>共建家园</small>
+            </button>
+            <button class="social-item" id="social-challenge">
+              <span>🚀</span>
+              <strong>21 天挑战赛</strong>
+              <small>好友自律 PK</small>
+            </button>
+            <button class="social-item" id="social-study">
+              <span>☁️</span>
+              <strong>云端自习室</strong>
+              <small>IP 陪伴学习</small>
+            </button>
+          </div>
+          <div class="pk-panel" id="pk-panel"></div>
+          <button class="btn wide" id="pk-start">开始本轮 PK</button>
+        </div>
+
+        
+        <div class="card">
+          <div class="card-title">
+            <h3>幽灵吞噬负面情绪</h3>
+            <span class="tag" id="letter-count">0 ?</span>
+          </div>
+          <div class="mine-actions">
+            <button class="btn" id="letter-open">写匿名信</button>
+            <button class="btn gray" id="letter-inbox">收件箱</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>每日/每周/每月回顾</h3>
+          </div>
+          <div class="mine-actions">
+            <button class="btn" id="review-daily">每日回顾</button>
+            <button class="btn" id="review-weekly">每周回顾</button>
+            <button class="btn gray" id="review-monthly">每月回顾</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>账号</h3>
+            <span class="tag" id="login-status">未登录</span>
+          </div>
+          <div class="auth-fields" id="auth-fields">
+            <div class="login-tabs">
+              <button class="login-tab active" id="login-tab" type="button">登录</button>
+              <button class="login-tab" id="register-tab" type="button">注册</button>
+            </div>
+            <input id="auth-name" maxlength="30" autocomplete="username" placeholder="手机号 / 邮箱 / 昵称">
+            <input id="auth-password" type="password" maxlength="80" autocomplete="current-password" placeholder="密码（至少 6 位）">
+            <input id="auth-confirm" type="password" maxlength="80" autocomplete="new-password" placeholder="再次输入密码" hidden>
+            <button class="btn wide" id="auth-submit" type="button">登录</button>
+            <p class="auth-note" id="auth-note">登录后，Z 会从账号服务恢复你的成长数据</p>
+          </div>
+          <button class="btn gray wide auth-logout" id="auth-logout" type="button" hidden>退出登录</button>
+          <button class="btn gray wide install-btn" id="install-app-btn" type="button">安装到手机 / 打包 App</button>
+        </div>
+
+<div class="card">
+          <div class="card-title">
+            <h3>成就徽章</h3>
+          </div>
+          <div class="achievement-grid" id="achievement-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tab-bar">
+      <div class="tab-item active" data-page="todo">
+        <i>📋</i>
+        <span>今日待办</span>
+      </div>
+      <div class="tab-item" data-page="tomato">
+        <i>🍅</i>
+        <span>专注计时</span>
+      </div>
+      <div class="tab-item" data-page="checkin">
+        <i>✅</i>
+        <span>习惯打卡</span>
+      </div>
+      <div class="tab-item" data-page="finance">
+        <i>🐿️</i>
+        <span>记账存钱</span>
+      </div>
+      <div class="tab-item" data-page="mine">
+        <i>👤</i>
+        <span>我的养成</span>
+      </div>
+    </nav>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modal-title"></h3>
+          <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <div class="ip-pop" id="ipPop" hidden>
+      <svg id="ipPopArt" aria-hidden="true"></svg>
+      <strong id="ipPopText"></strong>
+    </div>
+
+    
+    
+    <div class="welcome-overlay" id="welcome-overlay">
+      <div class="welcome-card">
+        <div class="welcome-mascots">
+          <svg class="welcome-mascot wm1"><use href="mascots.svg#mascot-ghost-cat"></use></svg>
+          <svg class="welcome-mascot wm2"><use href="mascots.svg#mascot-hat-cat"></use></svg>
+          <svg class="welcome-mascot wm3"><use href="mascots.svg#mascot-seed"></use></svg>
+          <svg class="welcome-mascot wm4"><use href="mascots.svg#mascot-clock-robot"></use></svg>
+          <svg class="welcome-mascot wm5"><use href="mascots.svg#mascot-rocket-fish"></use></svg>
+          <svg class="welcome-mascot wm6"><use href="mascots.svg#mascot-sloth"></use></svg>
+        </div>
+        <span class="eyebrow">欢迎使用</span>
+        <h1>Z</h1>
+        <p>六只小吉祥物一起欢迎你回来</p>
+        <div class="welcome-bubble">欢迎使用 Z！我们一起把今天过好。</div>
+        <div class="modal-actions">
+          <button class="btn gray" id="welcome-skip">跳过</button>
+          <button class="btn" id="welcome-continue">继续</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-overlay" id="guide-overlay" hidden>
+      <div class="guide-panel">
+        <div class="guide-head">
+          <div>
+            <span class="eyebrow" id="guide-page-label">使用说明</span>
+            <h2 id="guide-title"></h2>
+          </div>
+          <button class="modal-close" id="guide-close">×</button>
+        </div>
+        <div class="mind-map" id="mind-map"></div>
+        <div class="guide-footer">
+          <span id="guide-step-text">1 / 5</span>
+          <button class="btn gray" id="guide-skip">跳过引导</button>
+          <button class="btn" id="guide-next">下一步</button>
+        </div>
+      </div>
+      <div class="guide-arrow" id="guide-arrow">↗</div>
+      <div class="guide-hand" id="guide-hand">👆</div>
+    </div>
+
+<div class="focus-scene" id="focus-scene" hidden>
+      <div class="focus-sky" id="focus-sky">
+        <span class="meteor m1"></span>
+        <span class="meteor m2"></span>
+        <span class="meteor m3"></span>
+        <span class="meteor m4"></span>
+        <span class="meteor m5"></span>
+        <span class="meteor m6"></span>
+        <span class="meteor m7"></span>
+        <span class="meteor m8"></span>
+        <span class="meteor m9"></span>
+        <span class="meteor m10"></span>
+      </div>
+      <div class="focus-timer" id="focus-timer">25:00</div>
+      <div class="focus-robot sit" id="focus-robot">
+        <svg aria-hidden="true"><use href="mascots.svg#mascot-clock-robot"></use></svg>
+      </div>
+      <button class="focus-pause" id="focus-pause">暂停</button>
+    </div>
+
+<div class="explain-tip" id="explain-tip"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script>window.Z_STORAGE_KEY = "z-clean-v1";</script>
+  <script src="auth.js"></script>
+  <script src="app2.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: z-discipline
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python server.py $PORT
+    envVars:
+      - key: Z_DATA_DIR
+        value: /var/data
+    disk:
+      name: zdata
+      mountPath: /var/data
+      sizeGB: 1

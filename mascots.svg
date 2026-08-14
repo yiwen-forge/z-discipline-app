@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="soft-ghost" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dceeff"/>
+      <stop offset="1" stop-color="#9ec7f2"/>
+    </linearGradient>
+    <linearGradient id="soft-jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a4048"/>
+      <stop offset="1" stop-color="#17191d"/>
+    </linearGradient>
+    <linearGradient id="soft-cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset="1" stop-color="#f1dfc2"/>
+    </linearGradient>
+    <linearGradient id="soft-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2b168"/>
+    </linearGradient>
+    <linearGradient id="soft-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/>
+      <stop offset="1" stop-color="#8fc3ee"/>
+    </linearGradient>
+    <linearGradient id="soft-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#effbe2"/>
+      <stop offset="1" stop-color="#a8d7a0"/>
+    </linearGradient>
+    <linearGradient id="soft-purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0e6ff"/>
+      <stop offset="1" stop-color="#b99fd9"/>
+    </linearGradient>
+    <linearGradient id="soft-brown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7c98f"/>
+      <stop offset="1" stop-color="#c97b45"/>
+    </linearGradient>
+    <linearGradient id="soft-black" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#50545c"/>
+      <stop offset="1" stop-color="#1d2025"/>
+    </linearGradient>
+    <filter id="mascot-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#17202a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <symbol id="mascot-ghost-cat" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <path d="M55 48l14 26 9-26-11-13z" fill="#91b9e8" opacity=".9"/>
+      <path d="M145 48l-14 26-9-26 11-13z" fill="#91b9e8" opacity=".9"/>
+      <path d="M42 176c6-16 14-24 28-24h60c14 0 22 8 28 24-8 14-22 20-58 20s-50-6-58-20Z" fill="url(#soft-ghost)" opacity=".96"/>
+      <path d="M62 176c6-10 14-15 24-15h28c10 0 18 5 24 15-6 5-14 8-38 8s-32-3-38-8Z" fill="#ffffff" opacity=".55"/>
+      <path d="M55 72c0-28 20-46 45-46s45 18 45 46c0 30-16 46-45 46s-45-16-45-46Z" fill="url(#soft-ghost)"/>
+      <path d="M58 86c-4-2-8-5-8-10 0-6 6-9 12-8" fill="none" stroke="#7fa6d6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M142 86c4-2 8-5 8-10 0-6-6-9-12-8" fill="none" stroke="#7fa6d6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M62 98h76c8 0 12 9 6 15-10 9-24 14-44 14s-34-5-44-14c-6-6-2-15 6-15Z" fill="#20385c"/>
+      <path d="M76 105c8 0 10 7 5 11-4 4-12 4-16 0-5-4-3-11 5-11Z" fill="#ffffff"/>
+      <path d="M124 105c8 0 10 7 5 11-4 4-12 4-16 0-5-4-3-11 5-11Z" fill="#ffffff"/>
+      <circle cx="82" cy="112" r="3" fill="#20385c"/>
+      <circle cx="118" cy="112" r="3" fill="#20385c"/>
+      <path d="M91 130c6 4 12 4 18 0" fill="none" stroke="#20385c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M126 108c-10-4-18-10-22-18" fill="none" stroke="#20385c" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="139" cy="104" r="3" fill="#20385c"/>
+      <path d="M132 70c-12-3-12 4-9 12 6-2 10-2 9-12Z" fill="#ffffff"/>
+      <path d="M132 70c-6 8-8 16-2 25 6-8 8-17 2-25Z" fill="#ffd86e"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-leather-cat" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <ellipse cx="100" cy="128" rx="58" ry="52" fill="url(#soft-black)"/>
+      <path d="M60 64l12 28-2-32z" fill="#2b2f36"/>
+      <path d="M140 64l-12 28 2-32z" fill="#2b2f36"/>
+      <path d="M62 122c-8-28 4-46 38-46s46 18 38 46c-8 26-68 26-76 0Z" fill="#292d33"/>
+      <path d="M64 118c8-32 24-42 36-42s28 10 36 42c-6 12-22 18-36 18s-30-6-36-18Z" fill="#383d45"/>
+      <path d="M40 140c0-18 12-28 34-28h52c22 0 34 10 34 28-8 20-24 30-60 30s-52-10-60-30Z" fill="url(#soft-jacket)"/>
+      <path d="M74 112h52v32H74z" fill="#565c66"/>
+      <path d="M86 118c10 10 18 10 28 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="82" cy="94" rx="8" ry="9" fill="#ffd34d"/>
+      <ellipse cx="118" cy="94" rx="8" ry="9" fill="#ffd34d"/>
+      <ellipse cx="83" cy="95" rx="3" ry="4" fill="#17191d"/>
+      <ellipse cx="119" cy="95" rx="3" ry="4" fill="#17191d"/>
+      <path d="M88 104c3-5 7-6 12-5" fill="none" stroke="#101216" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 104c5-1 9 0 12 5" fill="none" stroke="#101216" stroke-width="3" stroke-linecap="round"/>
+      <path d="M98 122l2 7 6-4-4 8 7 2-8 4 1 9-7-7-8 7 1-9-8-4 7-2-4-8 6 4z" fill="#ffffff"/>
+      <path d="M40 140c4-8 12-10 22-8" fill="none" stroke="#ffb84d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M160 140c-4-8-12-10-22-8" fill="none" stroke="#ffb84d" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-seed" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <ellipse cx="100" cy="130" rx="58" ry="54" fill="url(#soft-cream)"/>
+      <path d="M82 82c-12-24 2-40 18-38 6-8 18-8 24 0 18-4 32 12 18 38-12-10-24-12-30-10-6-2-18 0-30 10Z" fill="#86c98b"/>
+      <path d="M88 82c0-12 8-22 20-22" fill="none" stroke="#6fb27a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="92" cy="112" r="6" fill="#3f5c42"/>
+      <circle cx="108" cy="112" r="6" fill="#3f5c42"/>
+      <path d="M86 128c10 9 18 9 28 0" fill="none" stroke="#6f5b45" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="76" cy="126" r="8" fill="#f2a9a0" opacity=".7"/>
+      <circle cx="124" cy="126" r="8" fill="#f2a9a0" opacity=".7"/>
+      <path d="M40 148c10-8 22-10 34-6" fill="none" stroke="#8aa18d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M56 150c-2 12-10 20-24 22" fill="none" stroke="#8aa18d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M148 150c6-14 14-24 24-28" fill="none" stroke="#8aa18d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 164l14-8-2 10z" fill="#7db9e8"/>
+      <path d="M162 160l6-14 8 10z" fill="#a8d2f2"/>
+      <path d="M162 160c-2 4-6 6-10 6" fill="none" stroke="#5e8fb8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-rocket-fish" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <path d="M44 118c0-42 24-64 52-64 14 0 28 5 38 14l-8 18 24-2c14 12 18 28 12 42-8 22-36 34-66 34-32 0-52-18-52-42Z" fill="url(#soft-orange)"/>
+      <path d="M38 118c10-14 24-22 42-22" fill="none" stroke="#e38a45" stroke-width="7" stroke-linecap="round"/>
+      <path d="M44 100l-8-12 10 8z" fill="#f4b865"/>
+      <path d="M52 138l-10 10 12-4z" fill="#f4b865"/>
+      <path d="M120 62c10-18 20-24 34-28-2 14-8 26-22 34Z" fill="#c1d5e8"/>
+      <path d="M88 80c6-10 12-10 18 0-6 10-12 10-18 0Z" fill="#20385c"/>
+      <circle cx="98" cy="81" r="2" fill="#ffffff"/>
+      <path d="M118 126c10 4 18 2 26-4 6 8 8 16 4 26-10-2-18-6-22-14Z" fill="#d96b5f"/>
+      <path d="M138 122c10 0 18-2 24-6-2 12-8 20-18 24-6-6-8-12-6-18Z" fill="#f0b35f"/>
+      <path d="M148 126c6 4 10 8 12 14 6-2 10-6 12-12-6-4-12-6-24-2Z" fill="#8ec9e8"/>
+      <path d="M52 86l-10 2 8 8z" fill="#ffffff" opacity=".7"/>
+      <path d="M46 108l-12 0 8 8z" fill="#ffffff" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-clock-robot" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <ellipse cx="100" cy="140" rx="48" ry="20" fill="#c8d6e8" opacity=".7"/>
+      <rect x="48" y="50" width="104" height="110" rx="34" fill="url(#soft-blue)"/>
+      <rect x="58" y="40" width="84" height="22" rx="11" fill="#6fa5d8"/>
+      <circle cx="100" cy="82" r="38" fill="#ffffff" stroke="#4f7fb0" stroke-width="5"/>
+      <path d="M100 52v30l22 14" fill="none" stroke="#3f6794" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="82" r="5" fill="#3f6794"/>
+      <path d="M82 70c-8 0-12 6-10 12 4 10 14 14 24 10" fill="none" stroke="#3f6794" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="100" cy="142" r="6" fill="#3f6794"/>
+      <circle cx="76" cy="136" r="4" fill="#3f6794"/>
+      <circle cx="124" cy="136" r="4" fill="#3f6794"/>
+      <rect x="34" y="120" width="18" height="26" rx="6" fill="#e8625b"/>
+      <path d="M34 136h18" stroke="#ffffff" stroke-width="3"/>
+      <rect x="148" y="126" width="20" height="24" rx="6" fill="#5f7fa8"/>
+      <path d="M158 130v16M152 138h12" stroke="#ffffff" stroke-width="3"/>
+      <path d="M82 28c4-10 10-10 14 0" fill="none" stroke="#7ba9d4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M118 28c4-10 10-10 14 0" fill="none" stroke="#7ba9d4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-sloth" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <ellipse cx="100" cy="128" rx="58" ry="56" fill="url(#soft-green)"/>
+      <path d="M64 90c-8-10-8-22 2-30 8-6 18 0 22 12-8 6-14 12-24 18Z" fill="#9ccf9c"/>
+      <path d="M136 90c8-10 8-22-2-30-8-6-18 0-22 12 8 6 14 12 24 18Z" fill="#9ccf9c"/>
+      <path d="M50 96c-14 0-24 8-28 20 16 2 28-4 36-16Z" fill="#7fb58c"/>
+      <path d="M150 96c14 0 24 8 28 20-16 2-28-4-36-16Z" fill="#7fb58c"/>
+      <path d="M66 94c-6-8-4-16 8-20 10 2 16 8 18 16Z" fill="#8fc99a"/>
+      <path d="M134 94c6-8 4-16-8-20-10 2-16 8-18 16Z" fill="#8fc99a"/>
+      <circle cx="84" cy="112" r="5" fill="#344c3a"/>
+      <circle cx="116" cy="112" r="5" fill="#344c3a"/>
+      <path d="M90 126c6 5 14 5 20 0" fill="none" stroke="#425f49" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="74" cy="124" r="8" fill="#f2a9a0" opacity=".6"/>
+      <circle cx="126" cy="124" r="8" fill="#f2a9a0" opacity=".6"/>
+      <path d="M96 146c-12-2-22-8-28-16-10 2-14 10-10 22 14 4 26 2 38-6Z" fill="#dbeff0"/>
+      <path d="M96 146c-12-2-22-8-28-16-10 2-14 10-10 22 14 4 26 2 38-6Z" fill="none" stroke="#8fb9bc" stroke-width="3"/>
+      <path d="M124 148l14 12 6-8z" fill="#8ec9e8"/>
+      <path d="M126 152c-2 6-6 10-12 12" fill="none" stroke="#5e8fb8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-owl" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <ellipse cx="100" cy="132" rx="58" ry="54" fill="url(#soft-purple)"/>
+      <path d="M62 88l-4-26 20 18z" fill="#9a7fc0"/>
+      <path d="M138 88l4-26-20 18z" fill="#9a7fc0"/>
+      <path d="M68 78c-4-18 4-30 16-30 8 0 14 8 16 20-10-2-20 2-32 10Z" fill="#cbb4e8"/>
+      <path d="M132 78c4-18-4-30-16-30-8 0-14 8-16 20 10-2 20 2 32 10Z" fill="#cbb4e8"/>
+      <circle cx="82" cy="108" r="16" fill="#ffffff" stroke="#3f3a52" stroke-width="4"/>
+      <circle cx="118" cy="108" r="16" fill="#ffffff" stroke="#3f3a52" stroke-width="4"/>
+      <circle cx="82" cy="108" r="6" fill="#3f3a52"/>
+      <circle cx="118" cy="108" r="6" fill="#3f3a52"/>
+      <path d="M76 138c10 10 38 10 48 0" fill="none" stroke="#584e6e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M58 96c-10 4-14 10-12 18 6-2 10-8 12-18Z" fill="#e7a94f"/>
+      <path d="M142 96c10 4 14 10 12 18-6-2-10-8-12-18Z" fill="#e7a94f"/>
+      <path d="M100 146v18" stroke="#584e6e" stroke-width="4"/>
+      <rect x="84" y="158" width="32" height="22" rx="4" fill="#4f6796"/>
+      <path d="M92 168h16" stroke="#e7ecff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-squirrel" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <path d="M146 60c20-6 34 4 40 22-24 6-38-2-40-22Z" fill="#b96a3e"/>
+      <path d="M140 90c30 4 42 20 36 48-20-8-32-24-36-48Z" fill="#d9864f"/>
+      <ellipse cx="100" cy="132" rx="54" ry="52" fill="url(#soft-brown)"/>
+      <path d="M74 66c-6-18 8-28 22-24 2 14-4 24-14 30Z" fill="#c97843"/>
+      <path d="M126 66c6-18-8-28-22-24-2 14 4 24 14 30Z" fill="#c97843"/>
+      <path d="M56 118c-12-4-18-12-16-24 14 2 20 12 16 24Z" fill="#e9ad73"/>
+      <circle cx="82" cy="112" r="6" fill="#3b271d"/>
+      <circle cx="118" cy="112" r="6" fill="#3b271d"/>
+      <path d="M88 126c6 5 18 5 24 0" fill="none" stroke="#3b271d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M52 148h24v28H52z" fill="#f4e7d0"/>
+      <path d="M60 156h8M60 164h10" stroke="#8a7659" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="128" cy="142" r="12" fill="#f2c14b" stroke="#c58c2d" stroke-width="3"/>
+      <circle cx="128" cy="142" r="3" fill="#c58c2d"/>
+      <path d="M112 88c-6-8-10-16-12-26" fill="none" stroke="#5c3a27" stroke-width="3" stroke-linecap="round"/>
+      <path d="M116 70l-6 4 4-8z" fill="#5c3a27"/>
+    </g>
+  </symbol>
+
+  <symbol id="mascot-hat-cat" viewBox="0 0 200 200">
+    <g filter="url(#mascot-shadow)">
+      <ellipse cx="100" cy="130" rx="56" ry="52" fill="url(#soft-black)"/>
+      <path d="M64 68l10 30-4-34z" fill="#383c43"/>
+      <path d="M136 68l-10 30 4-34z" fill="#383c43"/>
+      <path d="M58 52h84c14 0 24 10 24 24-18 8-38 10-66 10s-48-2-66-10c0-14 10-24 24-24Z" fill="#e4503f"/>
+      <path d="M66 56h68c10 0 18 6 20 14-16-4-34-6-54-6s-38 2-54 6c2-8 10-14 20-14Z" fill="#b9332c"/>
+      <circle cx="80" cy="94" r="6" fill="#ffd34d"/>
+      <circle cx="120" cy="94" r="6" fill="#ffd34d"/>
+      <path d="M86 104c4-4 10-4 14 0" fill="none" stroke="#101216" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 104c4-4 10-4 14 0" fill="none" stroke="#101216" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 120l4 6 6-4-4 8 8 2-8 4 2 9-8-7-8 7 2-9-8-4 8-2-4-8 6 4z" fill="#f0d8c0"/>
+      <path d="M118 124c14 2 24 8 30 20" fill="none" stroke="#9b1f1a" stroke-width="4" stroke-linecap="round"/>
+      <rect x="120" y="138" width="44" height="34" rx="6" fill="#f2e9d8"/>
+      <rect x="126" y="146" width="32" height="5" rx="2" fill="#7d6f5b"/>
+      <rect x="126" y="156" width="24" height="5" rx="2" fill="#7d6f5b"/>
+      <path d="M130 150h12" stroke="#e4503f" stroke-width="3" stroke-linecap="round"/>
+      <path d="M140 120c8 2 14 8 16 16" fill="none" stroke="#c73f34" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>
