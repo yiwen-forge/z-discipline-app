@@ -71,6 +71,25 @@ npx cap open ios
 
 账号数据默认写入 `data/`。云平台如果使用临时文件系统，重启后数据会丢失，所以正式部署必须配置持久化磁盘或对象存储。
 
+## 无需绑卡：PythonAnywhere
+
+如果不想填信用卡，可以使用 PythonAnywhere 免费账号：
+
+1. 在 PythonAnywhere 用邮箱注册
+2. 打开 Bash 控制台，执行：
+
+```bash
+git clone https://github.com/yiwen-forge/z-discipline-app.git
+```
+
+3. 进入 Web 页，新建 Web App，选 `Manual configuration` + Python 3.12
+4. 源码目录填 `/home/你的用户名/z-discipline-app`
+5. WSGI 配置文件填 `/home/你的用户名/z-discipline-app/wsgi.py`
+6. 环境变量 `Z_DATA_DIR` 填 `/home/你的用户名/z-discipline-app/data`
+7. 点击 Reload
+
+项目已包含 `wsgi.py`，可直接在 PythonAnywhere 上运行。
+
 ## 当前边界
 
 - 好友 PK 为本地模拟
