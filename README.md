@@ -90,6 +90,12 @@ git clone https://github.com/yiwen-forge/z-discipline-app.git
 
 项目已包含 `wsgi.py`，可直接在 PythonAnywhere 上运行。
 
+## 当前线上地址
+
+```text
+https://Wynne.pythonanywhere.com/z2.html
+```
+
 ## 当前边界
 
 - 好友 PK 为本地模拟
