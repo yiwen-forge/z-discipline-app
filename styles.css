@@ -2011,6 +2011,37 @@ input, select, textarea {
   font-size: 12px;
 }
 
+.ideology-list {
+  display: grid;
+  gap: 8px;
+}
+
+.ideology-item {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #f7f4ff;
+  border: 1px solid #e5dcff;
+  border-radius: 10px;
+}
+
+.ideology-item.done {
+  background: #efe9ff;
+  border-color: #c4b5fd;
+}
+
+.ideology-item span {
+  font-size: 20px;
+  text-align: center;
+}
+
+.ideology-item strong {
+  color: #241b47;
+  font-size: 14px;
+}
+
 /* Welcome */
 .welcome-overlay {
   position: fixed;

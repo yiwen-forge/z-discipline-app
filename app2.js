@@ -68,6 +68,14 @@ function defaultState() {
       { id: "habit-default", name: "每日打卡", lastCheckin: null, missedDays: 0 }
     ],
     checkinDates: [],
+    ideology: {
+      tasks: [
+        { id: "youth-study", name: "青年大学习", lastCheckin: null },
+        { id: "yiban-course", name: "易班优课", lastCheckin: null },
+        { id: "league-day", name: "团日主题学习", lastCheckin: null }
+      ],
+      dates: []
+    },
     todos: [],
     transactions: [],
     letters: { received: [], sent: [] },
@@ -533,6 +541,47 @@ function resetTimer() {
 function renderCheckin() {
   document.getElementById("streak-num").textContent = getStreak();
   renderHabitProjects();
+  renderIdeology();
+}
+
+function renderIdeology() {
+  const container = document.getElementById("ideology-list");
+  if (!container) return;
+  if (!state.ideology) state.ideology = { tasks: [], dates: [] };
+  const today = todayKey(new Date());
+  const tasks = state.ideology.tasks || [];
+  const doneCount = tasks.filter((task) => task.lastCheckin === today).length;
+  const count = document.getElementById("ideology-count");
+  if (count) count.textContent = `今日 ${doneCount}/${tasks.length}`;
+  const rows = tasks.map((task) => {
+    const done = task.lastCheckin === today;
+    return `
+      <div class="ideology-item ${done ? "done" : ""}">
+        <span>${done ? "✅" : "🎓"}</span>
+        <strong>${escapeHtml(task.name)}</strong>
+        <button class="small-btn" data-action="checkin-ideology" data-id="${task.id}" ${done ? "disabled" : ""}>${done ? "已打卡" : "完成打卡"}</button>
+      </div>
+    `;
+  }).join("");
+  container.innerHTML = rows || '<div class="empty-text">暂无思政学习任务</div>';
+}
+
+function checkinIdeology(id) {
+  const today = todayKey(new Date());
+  if (!state.ideology) state.ideology = { tasks: [], dates: [] };
+  const task = (state.ideology.tasks || []).find((item) => item.id === id);
+  if (!task) return;
+  if (task.lastCheckin === today) {
+    showToast("今天已经完成过这个任务了");
+    return;
+  }
+  task.lastCheckin = today;
+  if (!state.ideology.dates.includes(today)) state.ideology.dates.push(today);
+  state.points += 3;
+  addEnergy(6);
+  saveState();
+  renderAll();
+  showToast(`思政打卡完成 +6 星光能量：${task.name}`);
 }
 
 function renderHabitProjects() {
@@ -673,7 +722,8 @@ function renderAchievements() {
     { icon: "⏰", name: "番茄 3 次", done: state.stats.timerCompletions >= 3 },
     { icon: "📋", name: "完成 5 个待办", done: state.stats.todosCompleted >= 5 },
     { icon: "🚀", name: "PK 一次", done: state.stats.pkRounds > 0 },
-    { icon: "🎨", name: "生成海报", done: state.stats.postersGenerated > 0 }
+    { icon: "🎨", name: "生成海报", done: state.stats.postersGenerated > 0 },
+    { icon: "🎓", name: "思政打卡 3 次", done: (state.ideology ? state.ideology.dates.length : 0) >= 3 }
   ];
   document.getElementById("achievement-grid").innerHTML = achievements
     .map((item) => `
@@ -1050,11 +1100,12 @@ function openReviewModal(period) {
     const diff = Math.floor((new Date() - new Date(`${date}T12:00:00`)) / 86400000);
     return diff >= 0 && diff < days;
   }).length;
-  const rows = [
-    ["待办完成", state.stats.todosCompleted],
-    ["打卡天数", checkins],
-    ["记账笔数", state.transactions.length],
-    ["星光能量", state.energy],
+    const rows = [
+      ["待办完成", state.stats.todosCompleted],
+      ["打卡天数", checkins],
+      ["思政打卡", state.ideology ? state.ideology.dates.length : 0],
+      ["记账笔数", state.transactions.length],
+      ["星光能量", state.energy],
     ["积分", state.points]
   ];
   const title = period === "daily" ? "每日回顾" : period === "weekly" ? "每周回顾" : "每月回顾";
@@ -1531,6 +1582,7 @@ document.addEventListener("click", (event) => {
   if (!element) return;
   const action = element.dataset.action;
   if (action === "checkin-project") checkinProject(element.dataset.id);
+  if (action === "checkin-ideology") checkinIdeology(element.dataset.id);
   if (action === "delete-habit-project") deleteHabitProject(element.dataset.id);
 });
 
@@ -1654,6 +1706,7 @@ const EXPLAIN_TEXT = {
   "timer-reset": "重置计时",
   "habit-save": "添加新的打卡项目，最多 5 个",
   "checkin-project": "给这个打卡项目浇水，并投入一颗星星",
+  "checkin-ideology": "完成青年大学习、易班优课或团日主题学习打卡",
   "delete-habit-project": "删除这个打卡项目",
   "transaction-add": "记一笔收入或支出",
   "pet-shop-btn": "装扮幽灵小猫，需要星光能量",
