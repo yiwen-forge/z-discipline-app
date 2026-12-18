@@ -60,12 +60,18 @@ function authHeaders() {
 }
 
 async function apiRequest(path, options = {}) {
+  const token = sessionToken();
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+  if (token && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`;
+  }
   const response = await fetch(`${API_BASE}${path}`, {
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {})
-    }
+    cache: "no-store",
+    headers
   });
   let payload = {};
   try {
@@ -76,9 +82,25 @@ async function apiRequest(path, options = {}) {
   if (!response.ok) {
     const error = new Error(payload.message || `请求失败 (${response.status})`);
     error.status = response.status;
+    error.code = payload.code || null;
+    if (
+      response.status === 401 &&
+      token &&
+      !path.startsWith("/api/auth/")
+    ) {
+      sessionExpired();
+    }
     throw error;
   }
   return payload;
+}
+
+function sessionExpired() {
+  clearSession();
+  if (typeof loadState === "function") state = loadState();
+  if (typeof renderAll === "function") renderAll();
+  if (typeof renderPk === "function") renderPk();
+  renderLoginStatus();
 }
 
 function normalizeAccountName(name) {
@@ -112,6 +134,7 @@ async function syncStateToServer() {
     });
   } catch (error) {
     // Offline or server restart: keep the local cache and retry on the next save.
+    if (error.status === 401) return;
   }
 }
 
@@ -125,7 +148,9 @@ async function registerAccount(name, password) {
     username: payload.username,
     token: payload.token,
     createdAt: new Date().toISOString(),
-    expiresAt: new Date(Date.now() + AUTH_SESSION_DAYS * 86400000).toISOString()
+    expiresAt:
+      payload.expiresAt ||
+      new Date(Date.now() + AUTH_SESSION_DAYS * 86400000).toISOString()
   });
   let source =
     typeof defaultState === "function"
@@ -150,7 +175,9 @@ async function loginAccount(name, password) {
     username: payload.username,
     token: payload.token,
     createdAt: new Date().toISOString(),
-    expiresAt: new Date(Date.now() + AUTH_SESSION_DAYS * 86400000).toISOString()
+    expiresAt:
+      payload.expiresAt ||
+      new Date(Date.now() + AUTH_SESSION_DAYS * 86400000).toISOString()
   });
 
   let serverState = null;
@@ -191,6 +218,7 @@ async function logoutAccount() {
     saveState();
     await syncStateToServer();
   }
+  clearTimeout(stateSyncTimer);
   const token = sessionToken();
   if (token) {
     try {
@@ -247,10 +275,15 @@ function setAuthMode(mode) {
   const submit = document.getElementById("auth-submit");
   const confirmInput = document.getElementById("auth-confirm");
   const note = document.getElementById("auth-note");
+  const passwordInput = document.getElementById("auth-password");
   if (loginTab) loginTab.classList.toggle("active", mode === "login");
   if (registerTab) registerTab.classList.toggle("active", mode === "register");
   if (submit) submit.textContent = mode === "login" ? "登录" : "注册";
   if (confirmInput) confirmInput.hidden = mode !== "register";
+  if (passwordInput) {
+    passwordInput.autocomplete =
+      mode === "login" ? "current-password" : "new-password";
+  }
   if (note) {
     note.textContent =
       mode === "register"
@@ -363,6 +396,16 @@ function initAuthUI() {
     .addEventListener("click", () => setAuthMode("register"));
   loginTab.addEventListener("click", () => setAuthMode("login"));
   document.getElementById("auth-submit").addEventListener("click", submitAuth);
+  for (const inputId of ["auth-name", "auth-password", "auth-confirm"]) {
+    const input = document.getElementById(inputId);
+    if (!input) continue;
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitAuth();
+      }
+    });
+  }
   document
     .getElementById("auth-logout")
     .addEventListener("click", async (event) => {

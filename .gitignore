@@ -9,3 +9,4 @@ __pycache__/
 *.bat
 z-app-qr.png
 z-deploy.zip
+test-artifacts/

@@ -23,13 +23,72 @@ http://127.0.0.1:8000/z2.html
 
 也可以打开 `http://127.0.0.1:8000/index.html`。`server.py` 绑定 `0.0.0.0`，手机与电脑同一 Wi-Fi 时，可访问电脑局域网地址。
 
+运营后台地址：
+
+```text
+http://127.0.0.1:8000/admin.html
+```
+
+本地验证：
+
+```bash
+python -m unittest tests.test_integration -v
+python -m tests.browser_smoke
+```
+
+`tests.browser_smoke` 需要本机已安装 Playwright 浏览器，仅用于界面回归验证。
+
+## 开发与验收证据
+
+需求、设计、开发日志、测试部署记录和代码截图统一放在：
+
+```text
+docs/
+```
+
+入口文档为 `docs/README.md`。验收测试账号由以下脚本生成，统一以 `acceptance01` 至 `acceptance06` 命名：
+
+```bash
+python -m scripts.seed_acceptance_data --base-url http://127.0.0.1:8000
+```
+
 ## 账号系统
 
 - 注册/登录接口由 `server.py` 提供：`/api/auth/register`、`/api/auth/login`、`/api/state`
-- 密码使用 PBKDF2 哈希保存，不会明文写入 `localStorage`
-- 登录后的成长数据会保存到 `data/states/`，并在浏览器本地缓存，支持离线打开
-- 账号和用户数据文件位于 `data/`，需要备份时直接复制该目录
+- 密码使用 PBKDF2 加盐哈希保存；服务端只保存会话令牌的 SHA-256 摘要，不保存明文令牌
+- 用户成长数据存入 SQLite `data/z.sqlite3`，并在浏览器本地缓存，支持离线打开
+- 首次启动会自动导入旧版 `data/users.json`、`data/sessions.json` 和 `data/states/*.json`，原文件保留不动
+- 登录接口带失败次数限制；账号被管理员停用后，现有会话会立即失效
+- 账号和数据库位于 `data/`，需要备份时直接复制该目录
 - 手机原生打包后，如果账号服务部署在远程服务器，请在页面脚本前设置 `window.Z_API_BASE = "https://你的域名"`，例如 `z2.html` 里的 `<script>window.Z_STORAGE_KEY = "z-clean-v1";</script>` 附近
+
+## 运营后台
+
+- 后台页面：`/admin.html`，接口前缀：`/api/admin/`
+- 支持查看注册用户和成长数据、搜索筛选、停用/恢复账号、重置用户密码、删除用户、查看操作日志和修改管理员密码
+- 支持统计用户端页面访问：今日浏览、今日访客、7 日汇总和近 14 天趋势
+- 流量图表只展示真实页面访问统计，不包含后台与静态资源请求，也不会生成模拟数据
+- 首次启动时如果没有管理员账号：
+  - 设置了 `Z_ADMIN_PASSWORD`：使用 `Z_ADMIN_USERNAME`（默认 `admin`）和该密码创建管理员
+  - 未设置 `Z_ADMIN_PASSWORD`：自动生成随机密码，写入 `data/admin_bootstrap.txt` 并输出到启动终端
+- 随机初始密码首次登录后必须在“账号安全”中修改；修改成功后 `admin_bootstrap.txt` 会自动删除
+- 管理员密码至少 10 位，管理员会话默认 12 小时失效
+
+常用环境变量：
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `PORT` | `8000` | HTTP 端口 |
+| `Z_HOST` | `0.0.0.0` | `server.py` 监听地址 |
+| `Z_DATA_DIR` | `./data` | SQLite、备份和初始管理员文件目录 |
+| `Z_ADMIN_USERNAME` | `admin` | 首次创建的管理员账号 |
+| `Z_ADMIN_PASSWORD` | 自动生成 | 首次创建的管理员密码，至少 10 位 |
+| `Z_SESSION_TTL_DAYS` | `30` | 用户登录有效天数 |
+| `Z_ADMIN_SESSION_TTL_HOURS` | `12` | 管理员登录有效小时数 |
+| `Z_TRUST_PROXY` | 未开启 | 设为 `1` 时读取反向代理的 `X-Forwarded-For` |
+| `Z_ALLOWED_ORIGINS` | `*` | 用户端 API 跨域白名单，逗号分隔 |
+| `Z_ADMIN_ORIGINS` | 空 | 后台 API 跨域白名单，逗号分隔；同域访问不需要设置 |
+| `Z_STATS_OFFSET_MINUTES` | `480` | 访问统计按哪个时区切日，默认北京时间 UTC+8 |
 
 ## 手机安装
 
@@ -87,7 +146,8 @@ git clone https://github.com/yiwen-forge/z-discipline-app.git
 4. 源码目录填 `/home/你的用户名/z-discipline-app`
 5. WSGI 配置文件填 `/home/你的用户名/z-discipline-app/wsgi.py`
 6. 环境变量 `Z_DATA_DIR` 填 `/home/你的用户名/z-discipline-app/data`
-7. 点击 Reload
+7. 建议同时设置 `Z_ADMIN_PASSWORD`，或在首次启动后从 `data/admin_bootstrap.txt` 读取随机管理员密码
+8. 点击 Reload
 
 项目已包含 `wsgi.py`，可直接在 PythonAnywhere 上运行。
 

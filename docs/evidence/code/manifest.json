@@ -1,0 +1,83 @@
+[
+  {
+    "title": "SQLite 账号、会话、状态、审计与流量数据表",
+    "source": "z_backend.py",
+    "startLine": 50,
+    "endLine": 159,
+    "sourceSha256": "6087c9e06e60c0312efc4a06ffcc97606934665099dae658a26400003ca6d0aa",
+    "image": "docs/evidence/code/01-database-schema.png",
+    "capturedAt": "2026-12-18T14:22:26+00:00"
+  },
+  {
+    "title": "密码哈希、常量时间校验与会话令牌摘要",
+    "source": "z_backend.py",
+    "startLine": 188,
+    "endLine": 242,
+    "sourceSha256": "6087c9e06e60c0312efc4a06ffcc97606934665099dae658a26400003ca6d0aa",
+    "image": "docs/evidence/code/02-password-and-session-security.png",
+    "capturedAt": "2026-12-18T14:22:26+00:00"
+  },
+  {
+    "title": "用户注册与初始会话签发",
+    "source": "z_backend.py",
+    "startLine": 542,
+    "endLine": 603,
+    "sourceSha256": "6087c9e06e60c0312efc4a06ffcc97606934665099dae658a26400003ca6d0aa",
+    "image": "docs/evidence/code/03-user-registration.png",
+    "capturedAt": "2026-12-18T14:22:27+00:00"
+  },
+  {
+    "title": "真实页面访问采集与 14 天统计聚合",
+    "source": "z_backend.py",
+    "startLine": 886,
+    "endLine": 990,
+    "sourceSha256": "6087c9e06e60c0312efc4a06ffcc97606934665099dae658a26400003ca6d0aa",
+    "image": "docs/evidence/code/04-real-traffic-statistics.png",
+    "capturedAt": "2026-12-18T14:22:27+00:00"
+  },
+  {
+    "title": "用户端与运营后台 API 路由",
+    "source": "api.py",
+    "startLine": 36,
+    "endLine": 123,
+    "sourceSha256": "4793bf57f31971a69f26c4e76f582872afbd62b74f39023a39538e90e06087e6",
+    "image": "docs/evidence/code/05-api-routing.png",
+    "capturedAt": "2026-12-18T14:22:27+00:00"
+  },
+  {
+    "title": "登录注册、令牌续用与失效会话清理",
+    "source": "auth.js",
+    "startLine": 62,
+    "endLine": 147,
+    "sourceSha256": "b93d89ad7a23b552291d061f3e452a8332885e776f73a5ed01406e24fec0d6e2",
+    "image": "docs/evidence/code/06-frontend-auth.png",
+    "capturedAt": "2026-12-18T14:22:27+00:00"
+  },
+  {
+    "title": "运营后台流量图表与用户列表渲染",
+    "source": "admin.js",
+    "startLine": 184,
+    "endLine": 275,
+    "sourceSha256": "f5ca4bd9ca77375b2cbe68e8b50dc4d8e7388dce2908013ee49a5a9c05de8595",
+    "image": "docs/evidence/code/07-admin-dashboard-rendering.png",
+    "capturedAt": "2026-12-18T14:22:27+00:00"
+  },
+  {
+    "title": "账号、同步、后台治理与部署入口集成测试",
+    "source": "tests/test_integration.py",
+    "startLine": 142,
+    "endLine": 229,
+    "sourceSha256": "dcedd51d46466338bdf1bc35c867fbe5ecb05b149fbd7084c05efd7e8d0e37f4",
+    "image": "docs/evidence/code/08-integration-tests.png",
+    "capturedAt": "2026-12-18T14:22:27+00:00"
+  },
+  {
+    "title": "验收测试账号与多场景状态生成脚本",
+    "source": "scripts/seed_acceptance_data.py",
+    "startLine": 46,
+    "endLine": 150,
+    "sourceSha256": "6871f89d290d25fc4ee0d4eb29ca4cf54a198d403c69c36e1ff5ba12e4c692e2",
+    "image": "docs/evidence/code/09-acceptance-data-generator.png",
+    "capturedAt": "2026-12-18T14:22:28+00:00"
+  }
+]
