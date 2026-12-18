@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Git 版本记录",
+    "command": "git log --date=short --pretty=format:\"%h | %ad | %s\" -n 10",
+    "outputSha256": "bf616b5d993397effc63e48b8b91bfbc01b981c77f8c69ab4f24f8682cf065c7",
+    "image": "docs/evidence/operations/01-version-history.png",
+    "capturedAt": "2026-12-18T14:24:36+00:00"
+  },
+  {
+    "title": "自动化集成测试结果",
+    "command": "python -m unittest tests.test_integration -v",
+    "outputSha256": "0b824dc705d9dea22d4aa95e87eb8eb0df0c0378e5e51a5cf35430fe24f93f07",
+    "image": "docs/evidence/operations/02-integration-test-result.png",
+    "capturedAt": "2026-12-18T14:24:36+00:00"
+  },
+  {
+    "title": "部署配置与部署相关提交",
+    "command": "读取 Procfile、Dockerfile、render.yaml、railway.toml、wsgi.py 和 Git 部署历史",
+    "outputSha256": "5d391e9515840e878f8a4e86504514913dc3d489a482a07f665578583f12206f",
+    "image": "docs/evidence/operations/03-deployment-configuration.png",
+    "capturedAt": "2026-12-18T14:24:36+00:00"
+  }
+]

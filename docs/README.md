@@ -15,10 +15,13 @@
 
 - 代码截图：`docs/evidence/code/`
 - 代码截图索引：`docs/evidence/code/manifest.json`
+- 版本、测试和部署截图：`docs/evidence/operations/`
+- 版本、测试和部署截图索引：`docs/evidence/operations/manifest.json`
 - 集成测试：`tests/test_integration.py`
 - 浏览器回归：`tests/browser_smoke.py`
 - 验收数据脚本：`scripts/seed_acceptance_data.py`
 - 代码截图脚本：`scripts/capture_code_evidence.py`
+- 运行证据截图脚本：`scripts/capture_operations_evidence.py`
 
 ## 数据真实性原则
 
@@ -33,6 +36,7 @@
 python -m unittest tests.test_integration -v
 python -m tests.browser_smoke
 python -m scripts.capture_code_evidence
+python -m scripts.capture_operations_evidence
 ```
 
 运行验收数据脚本前，服务必须已启动：
