@@ -165,17 +165,20 @@ git clone https://github.com/yiwen-forge/z-discipline-app.git
 
 项目已包含 `wsgi.py`，可直接在 PythonAnywhere 上运行。
 
-## 当前线上地址
+## 发布状态
 
 ```text
-https://Wynne.pythonanywhere.com/z2.html
+v2.1.0 GitHub Release:
+https://github.com/yiwen-forge/z-discipline-app/releases/tag/v2.1.0
 ```
+
+旧版 `https://Wynne.pythonanywhere.com/z2.html` 已失效并返回 404。v2.1.0 已推送到 GitHub 并创建正式 Release，带数据库和运营后台的公网运行地址需要在 PythonAnywhere、Render 或 Railway 上重新配置后填写。
 
 ## 当前边界
 
 - 好友 PK 为本地模拟
 - 自律小队、21 天挑战赛、云端自习室需要后端和实时服务
-- 当前吉祥物使用统一 SVG 素材，后续可替换为 AI 生成的 3D PNG
+- 当前 9 个吉祥物已统一为泥塑风格 SVG 素材，后续可在同一造型规范下替换为 3D PNG
 - 账号系统已接入本地 `server.py`，短信验证码、云托管、跨设备实时同步仍需接入第三方服务
 
 ## 完整设计文档
