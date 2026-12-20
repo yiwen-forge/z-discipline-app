@@ -158,10 +158,11 @@ git clone https://github.com/yiwen-forge/z-discipline-app.git
 
 3. 进入 Web 页，新建 Web App，选 `Manual configuration` + Python 3.12
 4. 源码目录填 `/home/你的用户名/z-discipline-app`
-5. WSGI 配置文件填 `/home/你的用户名/z-discipline-app/wsgi.py`
-6. 环境变量 `Z_DATA_DIR` 填 `/home/你的用户名/z-discipline-app/data`
-7. 建议同时设置 `Z_ADMIN_PASSWORD`，或在首次启动后从 `data/admin_bootstrap.txt` 读取随机管理员密码
-8. 点击 Reload
+5. WSGI 入口配置为 `/var/www/用户名_pythonanywhere_com_wsgi.py`，并确保将项目目录加入 `sys.path` 后导入 `wsgi.application`
+6. 建议把持久化数据目录放在项目目录外，例如 `/home/你的用户名/z-data`，并设置 `Z_DATA_DIR`
+7. 设置 `Z_TRUST_PROXY=1`，便于真实客户端 IP 与访问统计
+8. 建议首次部署后立即登录后台修改随机生成的初始管理员密码
+9. 点击 Reload
 
 项目已包含 `wsgi.py`，可直接在 PythonAnywhere 上运行。
 
@@ -170,16 +171,28 @@ git clone https://github.com/yiwen-forge/z-discipline-app.git
 ```text
 v2.1.0 GitHub Release:
 https://github.com/yiwen-forge/z-discipline-app/releases/tag/v2.1.0
+
+公网用户端:
+https://zclay2026.pythonanywhere.com/z2.html
+
+泥塑文化科普:
+https://zclay2026.pythonanywhere.com/clay-culture.html
+
+运营后台:
+https://zclay2026.pythonanywhere.com/admin.html
+
+健康检查:
+https://zclay2026.pythonanywhere.com/api/health
 ```
 
-旧版 `https://Wynne.pythonanywhere.com/z2.html` 已失效并返回 404。v2.1.0 已推送到 GitHub 并创建正式 Release，带数据库和运营后台的公网运行地址需要在 PythonAnywhere、Render 或 Railway 上重新配置后填写。
+旧版 `https://Wynne.pythonanywhere.com/z2.html` 已失效并返回 404。当前 v2.1.0 已部署在 PythonAnywhere 免费账户 `zclay2026`，使用 Python 3.12、自动续期 HTTPS 证书和独立持久化数据目录 `/home/zclay2026/z-data`。
 
 ## 当前边界
 
 - 好友 PK 为本地模拟
 - 自律小队、21 天挑战赛、云端自习室需要后端和实时服务
 - 当前 9 个吉祥物已统一为泥塑风格 SVG 素材，后续可在同一造型规范下替换为 3D PNG
-- 账号系统已接入本地 `server.py`，短信验证码、云托管、跨设备实时同步仍需接入第三方服务
+- 账号系统已同时支持本地 `server.py` 与 PythonAnywhere 公网部署；短信验证码、支付、独立域名与备案、企业级监控备份仍需后续接入
 
 ## 完整设计文档
 
