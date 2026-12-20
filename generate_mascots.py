@@ -12,9 +12,10 @@ MODEL = "doubao-seedream-5-0-pro-260628"
 API_KEY = os.getenv("ARK_API_KEY", "")
 
 STYLE_PREFIX = (
-    "3D soft clay cute chibi mascot, chunky round body, short limbs, "
-    "round silhouette, soft studio light, light beige clean background, "
-    "low saturation pastel colors, no text, no watermark, high quality. "
+    "Handcrafted Chinese folk painted clay sculpture, cute chibi mascot, "
+    "chunky round body, short sculpted limbs, visible finger-pressed clay texture, "
+    "carved details, matte pottery surface with soft glaze highlights, "
+    "warm studio light, clean flat background, no text, no watermark, high quality. "
 )
 
 MASCOTS = [

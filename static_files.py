@@ -106,7 +106,7 @@ def static_response(request_path, method="GET"):
         "Content-Length": str(len(body)),
     }
     suffix = target.suffix.lower()
-    if suffix in {".html", ".js", ".css", ".webmanifest"}:
+    if suffix in {".html", ".js", ".css", ".webmanifest", ".svg"}:
         headers["Cache-Control"] = "no-cache"
     else:
         headers["Cache-Control"] = "public, max-age=3600"

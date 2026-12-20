@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#5b21b6">
+  <meta name="theme-color" content="#174f4a">
   <meta name="application-name" content="Z">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="clay-theme.css">
 </head>
 <body>
   <div class="app">
@@ -32,6 +33,7 @@
       <span class="header-mark" aria-hidden="true"></span>
       <span>Z</span>
       <div class="header-actions">
+        <a class="header-culture" href="clay-culture.html" aria-label="泥塑文化科普">泥塑</a>
         <button class="header-account" id="header-account-button" aria-label="登录或注册">👤</button>
         <button class="help-btn" id="help-button" aria-label="使用说明">?</button>
       </div>
@@ -248,7 +250,17 @@
             <button class="state-btn" data-mascot-state="active">蓄力</button>
             <button class="state-btn" data-mascot-state="done">高光</button>
           </div>
-          <div class="mascot-gallery" id="mascot-gallery"></div>
+          <div class="mascot-gallery" id="mascot-gallery" data-state="low"></div>
+        </div>
+
+        <div class="card culture-entry-card">
+          <span class="culture-seal" aria-hidden="true">泥</span>
+          <div class="culture-entry-copy">
+            <span class="eyebrow">泥塑文化小课堂</span>
+            <h3>一抔泥土，九种性格</h3>
+            <p>从揉泥、修坯到彩绘，看看泥塑如何变成今天的九只吉祥物。</p>
+          </div>
+          <a class="btn culture-entry-link" href="clay-culture.html">去逛展</a>
         </div>
 
         <div class="card">
@@ -381,7 +393,7 @@
         </div>
         <span class="eyebrow">欢迎使用</span>
         <h1>Z</h1>
-        <p>六只小吉祥物一起欢迎你回来</p>
+        <p>六只泥塑小吉祥物一起欢迎你回来</p>
         <div class="welcome-bubble">欢迎使用 Z！我们一起把今天过好。</div>
         <div class="modal-actions">
           <button class="btn gray" id="welcome-skip">跳过</button>

@@ -31,7 +31,7 @@ def make_gradient(size, top, bottom):
 
 
 def make_icon(size, maskable=False):
-    image = make_gradient(size, (91, 33, 182), (168, 85, 247))
+    image = make_gradient(size, (23, 79, 74), (159, 58, 40))
     draw = ImageDraw.Draw(image)
     if not maskable:
         mask = Image.new("L", (size, size), 0)
@@ -50,15 +50,33 @@ def make_icon(size, maskable=False):
             outer_margin + inner_size,
         ),
         radius=int(inner_size * 0.12),
-        fill="#ffffff",
+        fill="#fff5e2",
     )
     font = load_font(int(size * (0.34 if maskable else 0.46)))
     draw.text(
         (size / 2, size * (0.55 if maskable else 0.53)),
         "Z",
         font=font,
-        fill="#7c3aed",
+        fill="#b7442b",
         anchor="mm",
+    )
+    draw.ellipse(
+        (
+            size * 0.15,
+            size * 0.15,
+            size * 0.19,
+            size * 0.19,
+        ),
+        fill="#e2a035",
+    )
+    draw.ellipse(
+        (
+            size * 0.81,
+            size * 0.78,
+            size * 0.85,
+            size * 0.82,
+        ),
+        fill="#64a795",
     )
     return image
 

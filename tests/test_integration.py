@@ -78,6 +78,7 @@ class ServerProcess:
         )
         self.env.update(extra_env or {})
         self.process = None
+        self.log_handle = None
 
     def __enter__(self):
         if self.use_wsgi:
@@ -99,21 +100,20 @@ class ServerProcess:
                 "--host",
                 "127.0.0.1",
             ]
+        self.log_handle = tempfile.TemporaryFile(mode="w+", encoding="utf-8")
         self.process = subprocess.Popen(
             command,
             cwd=str(ROOT),
             env=self.env,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
+            stdout=self.log_handle,
+            stderr=subprocess.STDOUT,
         )
         deadline = time.time() + 10
         while time.time() < deadline:
             if self.process.poll() is not None:
-                stdout, stderr = self.process.communicate(timeout=2)
-                raise RuntimeError(
-                    f"server exited early\nstdout:\n{stdout}\nstderr:\n{stderr}"
-                )
+                self.log_handle.seek(0)
+                logs = self.log_handle.read()
+                raise RuntimeError(f"server exited early\nlogs:\n{logs}")
             try:
                 status, _, body = http_request(
                     self.base_url, "GET", "/api/health"
@@ -132,11 +132,9 @@ class ServerProcess:
             except subprocess.TimeoutExpired:
                 self.process.kill()
                 self.process.wait(timeout=5)
-        if self.process:
-            if self.process.stdout:
-                self.process.stdout.close()
-            if self.process.stderr:
-                self.process.stderr.close()
+        if self.log_handle:
+            self.log_handle.close()
+            self.log_handle = None
 
 
 class FreshDatabaseIntegrationTest(unittest.TestCase):
@@ -407,6 +405,29 @@ class FreshDatabaseIntegrationTest(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertIn("Content-Security-Policy", headers)
                 self.assertIn(b"Z", body)
+
+                status, headers, body = http_request(
+                    server.base_url, "GET", "/clay-culture.html"
+                )
+                self.assertEqual(status, 200)
+                self.assertIn("text/html", headers.get("Content-Type", ""))
+                self.assertIn("泥塑文化科普".encode("utf-8"), body)
+
+                status, headers, body = http_request(
+                    server.base_url, "GET", "/assets/clay-culture-hero.png"
+                )
+                self.assertEqual(status, 200)
+                self.assertIn("image/png", headers.get("Content-Type", ""))
+                self.assertGreater(len(body), 100_000)
+
+                status, headers, body = http_request(
+                    server.base_url, "GET", "/mascots.svg"
+                )
+                self.assertEqual(status, 200)
+                self.assertIn("image/svg+xml", headers.get("Content-Type", ""))
+                self.assertIn(b"clay-mold", body)
+                self.assertNotIn(b"soft-ghost", body)
+                self.assertEqual(body.count(b"<symbol id=\"mascot-"), 9)
 
                 for private_path in (
                     "/server.py",

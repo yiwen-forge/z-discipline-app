@@ -1,8 +1,13 @@
-const CACHE_NAME = "discipline-purple-v26";
+const CACHE_NAME = "clay-culture-v27";
 const ASSETS = [
   "./index.html",
   "./z2.html",
   "./styles.css",
+  "./clay-theme.css",
+  "./clay-culture.html",
+  "./clay-culture.css",
+  "./clay-culture.js",
+  "./assets/clay-culture-hero.png",
   "./app.js",
   "./app2.js",
   "./auth.js",

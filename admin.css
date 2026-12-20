@@ -1,19 +1,19 @@
 :root {
-  --bg: #f3f6f5;
-  --surface: #ffffff;
-  --ink: #17211f;
-  --muted: #66736f;
-  --line: #dce5e2;
-  --line-strong: #bdcbc6;
-  --accent: #176b5b;
+  --bg: #f3ede4;
+  --surface: #fffaf2;
+  --ink: #31241d;
+  --muted: #716157;
+  --line: #e1d2bf;
+  --line-strong: #c7b49e;
+  --accent: #1f6f68;
   --accent-dark: #0f5447;
-  --accent-soft: #e7f3ef;
+  --accent-soft: #e6f1ec;
   --danger: #b42318;
   --danger-dark: #8f1a12;
   --danger-soft: #fdecea;
   --warning: #a15c07;
   --warning-soft: #fff4df;
-  --header: #132320;
+  --header: #1a322e;
   --header-muted: #a9bbb6;
   --shadow: 0 14px 36px rgba(17, 34, 31, 0.16);
 }
@@ -106,11 +106,16 @@ a {
   flex: 0 0 40px;
   display: grid;
   place-items: center;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #fff;
+  border: 1px solid rgba(255, 244, 224, 0.42);
+  border-radius: 43% 57% 48% 52%;
+  background: linear-gradient(145deg, #e2a43f, #b9472d);
+  color: #fff8eb;
   font-size: 20px;
   font-weight: 800;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -4px 0 rgba(80, 29, 18, 0.16);
+  transform: rotate(-3deg);
 }
 
 .brand-lockup h1,

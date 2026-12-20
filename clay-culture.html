@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f4a">
+  <meta name="description" content="Z 泥塑文化科普：了解中国民间泥塑的源流、工序、地域流派、吉祥色彩与九只泥塑吉祥物。">
+  <title>泥塑文化科普 | Z</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="clay-culture.css">
+</head>
+<body>
+  <header class="culture-topbar">
+    <div class="culture-topbar-inner">
+      <a class="culture-brand" href="z2.html" aria-label="返回 Z">
+        <span class="culture-brand-seal">泥</span>
+        <span>
+          <strong>泥塑文化科普</strong>
+          <small>Z · 指尖上的民间彩塑</small>
+        </span>
+      </a>
+      <nav class="culture-nav" aria-label="页面导航">
+        <a href="#origin">源流</a>
+        <a href="#process">四步成器</a>
+        <a href="#schools">地域流派</a>
+        <a href="#colors">吉祥色彩</a>
+        <a href="#quiz">小测验</a>
+      </nav>
+      <a class="back-to-app" href="z2.html">返回 Z</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="culture-hero" aria-labelledby="culture-hero-title">
+      <img class="hero-art" src="assets/clay-culture-hero.png" alt="桌面上摆放着九只泥塑吉祥物、泥坯、画笔和彩绘颜料">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-kicker">中国民间彩塑 · 入门科普</span>
+        <h1 id="culture-hero-title">一抔泥土，捏出人间烟火</h1>
+        <p>从选泥、揉泥到彩绘，泥土在指尖获得表情、性格和故事。走进泥塑文化，也认识 Z 的九只泥塑吉祥物。</p>
+        <div class="hero-actions">
+          <a class="hero-button primary" href="#origin">开始探索</a>
+          <a class="hero-button" href="#schools">看看各地流派</a>
+        </div>
+      </div>
+      <div class="hero-facts" aria-label="泥塑文化速览">
+        <div><strong>千年</strong><span>民间泥塑传统</span></div>
+        <div><strong>4 步</strong><span>从泥到成器</span></div>
+        <div><strong>4 大流派</strong><span>地域风格入门</span></div>
+        <div><strong>9 只</strong><span>泥塑版 Z 吉祥物</span></div>
+      </div>
+    </section>
+
+    <section class="culture-band origin-band" id="origin">
+      <div class="culture-wrap origin-grid">
+        <div class="origin-copy reveal">
+          <span class="section-kicker">源流</span>
+          <h2>泥土为什么能成为艺术</h2>
+          <p>泥塑以黏土为主要材料，通过手捏、模印、堆塑和彩绘等方式成形。它取材朴素、贴近生活，既能塑造人物与动物，也常作为节令玩具、民俗摆件和吉祥信物。</p>
+          <p>不同地区的泥土颜色、造型习惯和装饰纹样各不相同，但都讲究“以形传神”：夸张的比例、鲜明的色彩和带着手温的线条，让作品保留了人的情绪。</p>
+          <div class="origin-tags" aria-label="泥塑特点">
+            <span>手作痕迹</span>
+            <span>夸张造型</span>
+            <span>彩绘寓意</span>
+            <span>生活气息</span>
+          </div>
+        </div>
+
+        <ol class="clay-timeline reveal" aria-label="泥塑发展脉络">
+          <li>
+            <span class="timeline-dot"></span>
+            <div>
+              <strong>陶塑萌芽</strong>
+              <p>早期陶塑与泥塑在日常生活和信仰活动中出现，留下朴素生动的人物、动物形象。</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div>
+              <strong>造型与彩绘发展</strong>
+              <p>人物、乐俑、动物等题材不断丰富，敷彩让泥塑拥有更鲜明的表情与层次。</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div>
+              <strong>走向民俗生活</strong>
+              <p>泥人、泥玩具和节令摆件进入庙会、集市和家庭，成为寄托祝福的民间艺术。</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div>
+              <strong>非遗与当代转化</strong>
+              <p>传统技法被列入非遗保护，也不断与展陈、文创、动画和数字 IP 结合。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="culture-band process-band" id="process">
+      <div class="culture-wrap">
+        <div class="section-heading reveal">
+          <span class="section-kicker">工序</span>
+          <h2>四步成器：从泥团到彩塑</h2>
+          <p>不同流派会使用模具、烧制或特殊上色技法，下面是最适合入门理解的四个核心步骤。</p>
+        </div>
+
+        <div class="process-tabs reveal" role="tablist" aria-label="泥塑制作步骤">
+          <button class="process-tab active" id="process-tab-1" role="tab" aria-selected="true" aria-controls="process-panel-1" data-step="1" type="button">
+            <span>01</span>
+            <strong>选泥炼土</strong>
+          </button>
+          <button class="process-tab" id="process-tab-2" role="tab" aria-selected="false" aria-controls="process-panel-2" data-step="2" type="button">
+            <span>02</span>
+            <strong>揉泥塑形</strong>
+          </button>
+          <button class="process-tab" id="process-tab-3" role="tab" aria-selected="false" aria-controls="process-panel-3" data-step="3" type="button">
+            <span>03</span>
+            <strong>阴干修坯</strong>
+          </button>
+          <button class="process-tab" id="process-tab-4" role="tab" aria-selected="false" aria-controls="process-panel-4" data-step="4" type="button">
+            <span>04</span>
+            <strong>彩绘装饰</strong>
+          </button>
+        </div>
+
+        <div class="process-stage reveal">
+          <article class="process-panel active" id="process-panel-1" role="tabpanel" aria-labelledby="process-tab-1" data-panel="1">
+            <div class="process-visual clay-pit-art" aria-hidden="true">
+              <svg viewBox="0 0 320 220">
+                <defs>
+                  <linearGradient id="pit-clay" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#d78354"/>
+                    <stop offset="1" stop-color="#8d452f"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="160" cy="186" rx="112" ry="18" fill="#8a4932" opacity=".16"/>
+                <path d="M50 154 C62 104 108 80 164 88 C214 94 250 118 266 154 C229 176 88 181 50 154 Z" fill="url(#pit-clay)"/>
+                <path d="M84 148 C100 120 130 106 164 108 C194 110 219 124 234 148 C205 160 113 162 84 148 Z" fill="#e29b6d" opacity=".72"/>
+                <path d="M112 138 C124 116 146 106 172 112 C190 116 200 128 194 144 C174 152 127 150 112 138 Z" fill="#f3c09a"/>
+                <path d="M118 82 C130 58 162 48 186 66 C203 80 204 96 190 106 C165 114 130 106 118 82 Z" fill="#a95b3b"/>
+                <path d="M127 80 C143 63 166 62 181 75" fill="none" stroke="#efc19f" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+                <circle cx="80" cy="84" r="14" fill="#d18a5e"/>
+                <circle cx="245" cy="90" r="11" fill="#efb184"/>
+                <path d="M52 124 L68 132 M257 132 L272 121" stroke="#7b3c2e" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="process-copy">
+              <span class="step-chip">第一步</span>
+              <h3>选泥炼土</h3>
+              <p>挑选细腻、含沙量合适的黏土，剔除杂质后加水浸润，再反复捶打、揉炼，让泥土变得柔韧均匀。</p>
+              <p class="process-note">关键：泥的软硬和含水量，决定后续是否容易开裂。</p>
+              <div class="tool-list"><span>黏土</span><span>木槌</span><span>水盆</span></div>
+            </div>
+          </article>
+
+          <article class="process-panel" id="process-panel-2" role="tabpanel" aria-labelledby="process-tab-2" data-panel="2" hidden>
+            <div class="process-visual clay-shape-art" aria-hidden="true">
+              <svg viewBox="0 0 320 220">
+                <defs>
+                  <linearGradient id="shape-clay" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffc57d"/>
+                    <stop offset="1" stop-color="#c65332"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="160" cy="190" rx="98" ry="16" fill="#7d3b2c" opacity=".16"/>
+                <path d="M60 165 C82 142 112 134 160 134 C208 134 238 142 260 165 C223 182 97 182 60 165 Z" fill="#9f6948"/>
+                <path d="M110 142 C108 112 119 86 142 68 C157 56 177 57 191 72 C205 88 208 116 199 145 C178 155 134 155 110 142 Z" fill="url(#shape-clay)"/>
+                <circle cx="157" cy="94" r="36" fill="url(#shape-clay)"/>
+                <path d="M132 88 C128 67 140 52 160 48 C180 52 192 67 188 88" fill="url(#shape-clay)"/>
+                <path d="M77 113 C97 101 111 105 119 120 C108 136 89 139 76 129 Z" fill="#e39161"/>
+                <path d="M243 113 C223 101 209 105 201 120 C212 136 231 139 244 129 Z" fill="#e39161"/>
+                <path d="M132 122 C120 115 116 101 124 91" fill="none" stroke="#f7d3b4" stroke-width="8" stroke-linecap="round"/>
+                <path d="M188 122 C200 115 204 101 196 91" fill="none" stroke="#f7d3b4" stroke-width="8" stroke-linecap="round"/>
+                <path d="M148 99 Q157 105 166 99" fill="none" stroke="#8c3d2b" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="148" cy="91" r="3.5" fill="#6f3327"/>
+                <circle cx="166" cy="91" r="3.5" fill="#6f3327"/>
+              </svg>
+            </div>
+            <div class="process-copy">
+              <span class="step-chip">第二步</span>
+              <h3>揉泥塑形</h3>
+              <p>先捏出大体块，再添加头部、四肢和专属道具。手指抹平接缝，用竹刀刻出衣纹、表情和纹样。</p>
+              <p class="process-note">关键：大形要稳，细节要服务于神态，不必追求机械对称。</p>
+              <div class="tool-list"><span>手掌</span><span>竹刀</span><span>塑形针</span></div>
+            </div>
+          </article>
+
+          <article class="process-panel" id="process-panel-3" role="tabpanel" aria-labelledby="process-tab-3" data-panel="3" hidden>
+            <div class="process-visual clay-dry-art" aria-hidden="true">
+              <svg viewBox="0 0 320 220">
+                <defs>
+                  <linearGradient id="dry-clay" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e6c9a7"/>
+                    <stop offset="1" stop-color="#9b6949"/>
+                  </linearGradient>
+                </defs>
+                <rect x="42" y="154" width="236" height="22" rx="10" fill="#8e583d"/>
+                <rect x="64" y="48" width="192" height="12" rx="6" fill="#b7794e" opacity=".55"/>
+                <path d="M108 150 C105 119 117 91 140 76 C154 67 173 68 187 80 C202 94 206 121 200 150 Z" fill="url(#dry-clay)"/>
+                <circle cx="155" cy="90" r="33" fill="url(#dry-clay)"/>
+                <path d="M129 86 C130 67 141 57 156 57 C173 57 184 69 184 87" fill="none" stroke="#c69368" stroke-width="8" stroke-linecap="round"/>
+                <path d="M111 133 C128 145 175 146 197 132" fill="none" stroke="#f4e4cf" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+                <path d="M137 149 V173 M176 149 V173" stroke="#7d4c37" stroke-width="8" stroke-linecap="round"/>
+                <path d="M211 84 H275 M216 128 H275 M52 96 H86" stroke="#7e4b34" stroke-width="4" stroke-linecap="round"/>
+                <path d="M224 70 L242 81 M254 72 L270 84" stroke="#c88852" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="process-copy">
+              <span class="step-chip">第三步</span>
+              <h3>阴干修坯</h3>
+              <p>作品在阴凉通风处缓慢干燥，避免暴晒开裂。半干时修整边缘、刻线、补泥，再继续等待完全干透。</p>
+              <p class="process-note">关键：阴干要慢，厚薄要均匀；部分品类还会在此时入窑烧制。</p>
+              <div class="tool-list"><span>阴干架</span><span>修坯刀</span><span>毛刷</span></div>
+            </div>
+          </article>
+
+          <article class="process-panel" id="process-panel-4" role="tabpanel" aria-labelledby="process-tab-4" data-panel="4" hidden>
+            <div class="process-visual clay-paint-art" aria-hidden="true">
+              <svg viewBox="0 0 320 220">
+                <defs>
+                  <linearGradient id="paint-body" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff8261"/>
+                    <stop offset="1" stop-color="#b4322f"/>
+                  </linearGradient>
+                  <linearGradient id="paint-blue" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#a9e4f6"/>
+                    <stop offset="1" stop-color="#356fa8"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="160" cy="190" rx="106" ry="17" fill="#6e392c" opacity=".15"/>
+                <path d="M86 167 C88 128 108 99 152 95 C196 99 224 126 229 167 C197 180 118 180 86 167 Z" fill="url(#paint-body)"/>
+                <circle cx="157" cy="94" r="42" fill="url(#paint-body)"/>
+                <path d="M123 92 C122 64 138 50 158 50 C178 50 194 65 193 91" fill="none" stroke="#d84d38" stroke-width="9" stroke-linecap="round"/>
+                <path d="M133 84 C140 72 152 70 161 79" fill="none" stroke="#fff1cc" stroke-width="5" stroke-linecap="round"/>
+                <path d="M172 79 C181 70 193 73 199 84" fill="none" stroke="#fff1cc" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="146" cy="95" r="5" fill="#43241f"/>
+                <circle cx="178" cy="95" r="5" fill="#43241f"/>
+                <path d="M153 112 Q161 119 170 112" fill="none" stroke="#652a28" stroke-width="4" stroke-linecap="round"/>
+                <path d="M106 145 C126 134 150 138 163 155 C145 169 119 166 101 156 Z" fill="url(#paint-blue)"/>
+                <path d="M201 145 C183 134 159 139 147 155 C164 169 190 166 207 156 Z" fill="url(#paint-blue)"/>
+                <path d="M256 64 L213 129" stroke="#7a4a2f" stroke-width="8" stroke-linecap="round"/>
+                <path d="M256 64 L263 49" stroke="#fff2cf" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="76" cy="76" r="13" fill="#d74235"/>
+                <circle cx="105" cy="56" r="11" fill="#e1a326"/>
+                <circle cx="274" cy="92" r="12" fill="#337f9e"/>
+                <circle cx="77" cy="170" r="12" fill="#e3a32b"/>
+                <circle cx="258" cy="170" r="13" fill="#6b9a5a"/>
+              </svg>
+            </div>
+            <div class="process-copy">
+              <span class="step-chip">第四步</span>
+              <h3>彩绘装饰</h3>
+              <p>先打底色，再勾线、点染眉毛、眼睛、衣纹和吉祥纹样。高饱和的红、黄、绿、蓝与墨线相互映衬，让造型立刻鲜活。</p>
+              <p class="process-note">关键：色彩不是随意堆叠，常常对应喜庆、丰收、守护等吉祥寓意。</p>
+              <div class="tool-list"><span>矿物色</span><span>勾线笔</span><span>平涂笔</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="culture-band school-band" id="schools">
+      <div class="culture-wrap">
+        <div class="section-heading reveal">
+          <span class="section-kicker">地域风格</span>
+          <h2>一方水土，一方泥塑</h2>
+          <p>从人物彩塑到民间玩具，不同地方用各自的泥土、造型和色彩表达生活。</p>
+        </div>
+        <div class="school-grid">
+          <article class="school-card school-tianjin reveal">
+            <span class="school-number">01</span>
+            <h3>天津 · 泥人张</h3>
+            <p>以人物彩塑见长，讲究比例、衣纹和神态，细腻写实中保留塑形的轻松感。</p>
+            <strong>关键词：人物传神 · 彩塑写实</strong>
+          </article>
+          <article class="school-card school-huishan reveal">
+            <span class="school-number">02</span>
+            <h3>无锡 · 惠山泥人</h3>
+            <p>使用当地黑泥，代表形象“大阿福”圆润喜庆。作品常分粗货与细货，兼具玩具和观赏价值。</p>
+            <strong>关键词：大阿福 · 团圆吉祥</strong>
+          </article>
+          <article class="school-card school-fengxiang reveal">
+            <span class="school-number">03</span>
+            <h3>陕西 · 凤翔泥塑</h3>
+            <p>造型夸张概括，彩绘浓烈明快，常见坐虎、挂片等题材，寄托镇宅纳福的愿望。</p>
+            <strong>关键词：坐虎 · 浓彩纹样</strong>
+          </article>
+          <article class="school-card school-gaomi reveal">
+            <span class="school-number">04</span>
+            <h3>山东 · 高密聂家庄泥塑</h3>
+            <p>以“叫虎”“摇猴”等泥玩具闻名，作品能发声、能活动，把观看变成可以玩的手作体验。</p>
+            <strong>关键词：会响会动 · 民间玩具</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="culture-band color-band" id="colors">
+      <div class="culture-wrap">
+        <div class="section-heading reveal">
+          <span class="section-kicker">造型与色彩</span>
+          <h2>看懂泥塑的三把钥匙</h2>
+          <p>大形、纹样和颜色共同完成叙事：先抓一眼能记住的轮廓，再用纹样和色彩说出祝福。</p>
+        </div>
+
+        <div class="keys-grid reveal">
+          <div class="key-item">
+            <span class="key-mark">形</span>
+            <h3>造型夸张</h3>
+            <p>头大身短、四肢概括，表情和动作被放大，让作品远看也有记忆点。</p>
+          </div>
+          <div class="key-item">
+            <span class="key-mark">纹</span>
+            <h3>纹样有意</h3>
+            <p>花纹、云纹、花鸟和几何线条既装饰表面，也寄托纳福、丰收与平安。</p>
+          </div>
+          <div class="key-item">
+            <span class="key-mark">色</span>
+            <h3>色彩鲜明</h3>
+            <p>高饱和对比让泥塑在庙会、集市和节庆场景中一眼可见，也传递情绪。</p>
+          </div>
+        </div>
+
+        <div class="color-studio reveal">
+          <div class="color-palette" role="tablist" aria-label="泥塑常用吉祥色">
+            <button class="color-swatch active" data-color="red" role="tab" aria-selected="true" type="button">
+              <span></span>
+              <strong>朱红</strong>
+            </button>
+            <button class="color-swatch" data-color="yellow" role="tab" aria-selected="false" type="button">
+              <span></span>
+              <strong>藤黄</strong>
+            </button>
+            <button class="color-swatch" data-color="green" role="tab" aria-selected="false" type="button">
+              <span></span>
+              <strong>石绿</strong>
+            </button>
+            <button class="color-swatch" data-color="blue" role="tab" aria-selected="false" type="button">
+              <span></span>
+              <strong>靛蓝</strong>
+            </button>
+            <button class="color-swatch" data-color="black" role="tab" aria-selected="false" type="button">
+              <span></span>
+              <strong>墨黑</strong>
+            </button>
+          </div>
+          <div class="color-story" id="color-story" aria-live="polite">
+            <span class="color-story-chip">朱红</span>
+            <h3>把喜庆和祝福画在最显眼处</h3>
+            <p>朱红常出现在帽饰、衣襟、花脸和吉祥纹样中，热烈醒目，寓意纳福迎喜。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="culture-band mascot-band" id="mascots">
+      <div class="culture-wrap">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Z 的泥塑 IP</span>
+          <h2>九只吉祥物，也住进了泥塑世界</h2>
+          <p>原有物种、识别道具和低落、蓄力、高光三态都保留，只把材质统一成带手塑痕迹的泥塑风格。</p>
+        </div>
+        <div class="clay-mascot-grid reveal">
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-ghost-cat"></use></svg><figcaption>夜光蒙面幽灵小猫</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-hat-cat"></use></svg><figcaption>红帽清单小黑猫</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-leather-cat"></use></svg><figcaption>皮衣机车小黑猫</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-seed"></use></svg><figcaption>发芽种子团子</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-rocket-fish"></use></svg><figcaption>机甲火箭小飞鱼</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-clock-robot"></use></svg><figcaption>时钟太空机器人</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-sloth"></use></svg><figcaption>治愈小树懒</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-owl"></use></svg><figcaption>紫框眼镜猫头鹰</figcaption></figure>
+          <figure><svg viewBox="0 0 200 200" aria-hidden="true"><use href="mascots.svg#mascot-squirrel"></use></svg><figcaption>记账小松鼠</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="culture-band quiz-band" id="quiz">
+      <div class="culture-wrap quiz-wrap">
+        <div class="section-heading reveal">
+          <span class="section-kicker">互动小测验</span>
+          <h2>你记住几种泥塑知识了</h2>
+          <p>点击你认为正确的答案，马上看看结果。</p>
+        </div>
+
+        <div class="quiz-card reveal">
+          <div class="quiz-progress">
+            <span id="quiz-progress-text">已完成 0 / 3</span>
+            <button class="quiz-reset" id="quiz-reset" type="button">重新作答</button>
+          </div>
+
+          <article class="quiz-question" data-question="1" data-answer="a">
+            <h3>1. 无锡惠山泥人的代表形象是？</h3>
+            <div class="quiz-options">
+              <button type="button" data-choice="a"><span>A</span>大阿福</button>
+              <button type="button" data-choice="b"><span>B</span>叫虎</button>
+              <button type="button" data-choice="c"><span>C</span>坐虎</button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </article>
+
+          <article class="quiz-question" data-question="2" data-answer="c">
+            <h3>2. 陕西凤翔泥塑常见的镇宅纳福形象是？</h3>
+            <div class="quiz-options">
+              <button type="button" data-choice="a"><span>A</span>摇猴</button>
+              <button type="button" data-choice="b"><span>B</span>大阿福</button>
+              <button type="button" data-choice="c"><span>C</span>坐虎</button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </article>
+
+          <article class="quiz-question" data-question="3" data-answer="b">
+            <h3>3. 高密聂家庄泥塑“叫虎”的特别之处是？</h3>
+            <div class="quiz-options">
+              <button type="button" data-choice="a"><span>A</span>只能用金属制作</button>
+              <button type="button" data-choice="b"><span>B</span>能吹响，还能活动</button>
+              <button type="button" data-choice="c"><span>C</span>只用于建筑装饰</button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="culture-footer">
+    <div class="culture-wrap footer-inner">
+      <div>
+        <strong>Z · 泥塑文化科普</strong>
+        <p>各地泥塑流派与技法多样，本页为入门科普，具体历史与工艺以专业研究和非遗传承资料为准。</p>
+      </div>
+      <a class="hero-button primary" href="z2.html">带着泥塑吉祥物继续自律</a>
+    </div>
+  </footer>
+
+  <script src="clay-culture.js"></script>
+</body>
+</html>

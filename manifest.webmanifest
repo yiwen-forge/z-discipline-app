@@ -1,15 +1,15 @@
 {
   "name": "Z",
   "short_name": "Z",
-  "description": "把每日打卡变成轻松有趣的成长游戏",
+  "description": "融合泥塑文化的轻松自律成长应用",
   "id": "./z2.html",
   "start_url": "./z2.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "zh-CN",
-  "background_color": "#140b2d",
-  "theme_color": "#f4fbf8",
+  "background_color": "#2b2621",
+  "theme_color": "#174f4a",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -50,6 +50,16 @@
     {
       "name": "习惯打卡",
       "url": "./z2.html#checkin",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "泥塑文化科普",
+      "url": "./clay-culture.html",
       "icons": [
         {
           "src": "icons/icon-192.png",
